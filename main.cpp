@@ -90,4 +90,9 @@ int main() {
     memory_benchmark();
     end = high_resolution_clock::now();
     print_result("Memory (Read/Write)", duration_cast<duration<double>>(end - start).count(), 100);
+
+    start = high_resolution_clock::now();
+    drive_benchmark("test_small.bin", 100);
+    end = high_resolution_clock::now();
+    print_result("Disk (100B blocks)", duration_cast<duration<double>>(end - start).count(), 250);
 }
