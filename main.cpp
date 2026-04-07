@@ -46,5 +46,13 @@ void memory_benchmark(){
 }
 
 void drive_benchmark(string filename, size_t block_size){
+    const long long totalBytes = 1000000000LL; // 1 GB
+    vector<char> buffer(blockSize, 'x');
 
+    // Write
+    ofstream outFile(filename, ios::binary);
+    for (long long i = 0; i < totalBytes; i += blockSize) {
+        outFile.write(buffer.data(), blockSize);
+    }
+    outFile.close();
 }
