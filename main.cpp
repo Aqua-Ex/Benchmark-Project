@@ -55,4 +55,13 @@ void drive_benchmark(string filename, size_t block_size){
         outFile.write(buffer.data(), blockSize);
     }
     outFile.close();
+
+    // Read
+    ifstream inFile(filename, ios::binary);
+    for (long long i = 0; i < totalBytes; i += blockSize) {
+        inFile.read(buffer.data(), blockSize);
+    }
+    inFile.close();
+    
+    remove(filename.c_str()); 
 }
