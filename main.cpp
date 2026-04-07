@@ -21,3 +21,11 @@ void integer_benchmark(){
 void float_benchmark(){
 
 }
+
+void memory_benchmark(){
+
+}
+
+void drive_benchmark(string filename, size_t block_size){
+
+}
