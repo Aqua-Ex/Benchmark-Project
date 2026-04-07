@@ -34,7 +34,15 @@ void float_benchmark(){
 }
 
 void memory_benchmark(){
+    const long long operations = 5000000000LL;
+    const size_t buffer_size = 1000000; 
+    vector<int> arr(buffer_size, 0);
+    volatile int sink;
 
+    // 5 * 10^9 Reads
+    for (long long i = 0; i < operations; ++i) sink = arr[i % buffer_size];
+    // 5 * 10^9 Writes
+    for (long long i = 0; i < operations; ++i) arr[i % buffer_size] = 1;
 }
 
 void drive_benchmark(string filename, size_t block_size){
