@@ -9,8 +9,9 @@ using namespace std;
 using namespace std::chrono;
 
 void print_result(string name, double elapsed, int reference) {
-
-
+    cout << left << setw(30) << name 
+         << "Time: " << setw(8) << fixed << setprecision(2) << elapsed << "s "
+         << "(Ref: " << reference << "s)" << endl;
 
 }
 
@@ -45,7 +46,7 @@ void memory_benchmark(){
     for (long long i = 0; i < operations; ++i) arr[i % buffer_size] = 1;
 }
 
-void drive_benchmark(string filename, size_t block_size){
+void drive_benchmark(string filename, size_t blockSize){
     const long long totalBytes = 1000000000LL; // 1 GB
     vector<char> buffer(blockSize, 'x');
 
