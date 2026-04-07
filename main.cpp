@@ -15,7 +15,12 @@ void print_result(string name, double elapsed, int reference) {
 }
 
 void integer_benchmark(){
-
+    volatile int a = 100, b=2, res;
+    for (long long i = 0; i < 10000000000LL; ++i) res = a + b;
+    // 5 * 10^9 multiplications
+    for (long long i = 0; i < 5000000000LL; ++i) res = a * b;
+    // 2 * 10^9 divisions
+    for (long long i = 0; i < 2000000000LL; ++i) res = a / b;
 }
 
 void float_benchmark(){
