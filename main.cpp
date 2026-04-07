@@ -65,3 +65,11 @@ void drive_benchmark(string filename, size_t block_size){
     
     remove(filename.c_str()); 
 }
+
+int main() {
+    auto start = high_resolution_clock::now();
+    auto end = high_resolution_clock::now();
+    duration<double> elapsed;
+
+    cout << "--- Starting Benchmarks ---" << endl;
+}
