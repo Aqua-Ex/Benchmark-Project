@@ -78,4 +78,16 @@ int main() {
     integer_benchmark();
     end = high_resolution_clock::now();
     print_result("Integer Operations", duration_cast<duration<double>>(end - start).count(), 100);
+
+    // Float calculations benchmark
+    start = high_resolution_clock::now();
+    float_benchmark();
+    end = high_resolution_clock::now();
+    print_result("Floating Point (Double)", duration_cast<duration<double>>(end - start).count(), 100);
+
+    // Memory calculations benchmark
+    start = high_resolution_clock::now();
+    memory_benchmark();
+    end = high_resolution_clock::now();
+    print_result("Memory (Read/Write)", duration_cast<duration<double>>(end - start).count(), 100);
 }
