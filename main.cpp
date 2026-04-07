@@ -24,7 +24,13 @@ void integer_benchmark(){
 }
 
 void float_benchmark(){
-
+    volatile double a = 100.5, b = 2.5, res;
+    // 10^10 additions
+    for (long long i = 0; i < 10000000000LL; ++i) res = a + b;
+    // 5 * 10^9 multiplications
+    for (long long i = 0; i < 5000000000LL; ++i) res = a * b;
+    // 2 * 10^9 divisions
+    for (long long i = 0; i < 2000000000LL; ++i) res = a / b;
 }
 
 void memory_benchmark(){
