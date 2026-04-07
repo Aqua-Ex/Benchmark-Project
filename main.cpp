@@ -95,4 +95,13 @@ int main() {
     drive_benchmark("test_small.bin", 100);
     end = high_resolution_clock::now();
     print_result("Disk (100B blocks)", duration_cast<duration<double>>(end - start).count(), 250);
+
+    start = high_resolution_clock::now();
+    drive_benchmark("test_large.bin", 10000);
+    end = high_resolution_clock::now();
+    print_result("Disk (10000B blocks)", duration_cast<duration<double>>(end - start).count(), 10);
+
+    cout << "--- Benchmarks Complete ---" << endl;
+
+    return 0;
 }
