@@ -72,4 +72,10 @@ int main() {
     duration<double> elapsed;
 
     cout << "--- Starting Benchmarks ---" << endl;
+
+    // Integer calculations benchmark
+    start = high_resolution_clock::now();
+    integer_benchmark();
+    end = high_resolution_clock::now();
+    print_result("Integer Operations", duration_cast<duration<double>>(end - start).count(), 100);
 }
