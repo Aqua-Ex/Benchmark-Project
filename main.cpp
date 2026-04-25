@@ -13,6 +13,7 @@ void print_result(string name, double elapsed, int reference) {
          << "Time: " << setw(8) << fixed << setprecision(2) << elapsed << "s "
          << "(Ref: " << reference << "s)" << endl;
 
+         
 }
 
 void integer_benchmark(){
